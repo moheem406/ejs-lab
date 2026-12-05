@@ -56,6 +56,20 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/menu', (req, res) =>{
+    res.render('menu.ejs', {
+       menu: RESTAURANT.menu
+    })
+})
+app.get('/menu/:category', (req, res) =>{
+    const category = req.params.category
+    const menuItems = RESTAURANT.menu.filter(item => item.category === category)
+    res.render('category.ejs', {
+        menuItems: menuItems,
+        category: category
+    })
+})
+
 app.listen(3000, () => {
   console.log('Listening on port 3000');
 });
